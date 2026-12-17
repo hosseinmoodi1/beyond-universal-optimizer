@@ -1,14 +1,14 @@
 # Beyond the Universal Optimizer
 
-Code and data for:
+Code, data and documents for:
 
-**Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks**
+**Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts
+Performance in Electronic Design Automation Benchmarks**
 
-This repository holds the reproducible code and supporting data, the
-response letter, the cover letter to the editor, and the main manuscript and
-Persian translation.
+Hossein Moodi, Seyed Mohammad Razavi, Alireza Hadavandi
 
-Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
+Paper: *Scientific Reports* **16**, 35014 (2026).
+DOI: https://doi.org/10.1038/s41598-026-74031-3
 
 ## What is in this repository
 
@@ -19,9 +19,27 @@ Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
 | `data/*.csv` | Machine-readable summaries and the sensitivity study |
 | `figures/` | All figures used in the manuscript |
 | `tables/` | LaTeX table fragments used by the supplementary material |
-| `Editor_Cover_Letter.tex` / `.pdf` | Cover letter to the editor summarizing the changes |
+| `REVISED_Main.tex` / `.pdf` | Revised main manuscript (English) |
+| `REVISED_Main_FA.tex` / `.pdf` | Persian translation of the main manuscript |
+| `REVISED_Supplementary.tex` / `.pdf` | Supplementary material |
 | `Response_to_Reviewer_A.tex` / `.pdf` | Point-by-point response to Reviewer A |
+| `Editor_Cover_Letter.tex` / `.pdf` | Cover letter to the editor summarizing the changes |
 | `README.md` | This file |
+
+## Companion repository
+
+The Karma-Dharma Optimizer (KDO) is a related project from the same group:
+
+- Paper: *A memory-adaptive Karma-Dharma optimizer for global optimization and
+  VLSI design*, Scientific Reports **16**, 35014 (2026),
+  https://doi.org/10.1038/s41598-026-74031-3
+- MATLAB code: https://github.com/hosseinmoodi1/KDO-Optimizer
+
+This repository is the EDA benchmark study. It uses the KDO paper as a reference
+for the optimizer family and the VLSI case studies. The two repositories are
+separate: this one holds the benchmark results, the analysis code, the revised
+manuscript and the response to the reviewer; KDO-Optimizer holds the optimizer
+implementation and its own benchmarks.
 
 ## Method in one paragraph
 
@@ -79,4 +97,4 @@ study uses `SeedSequence(20250101).spawn(1950)`. The budget is
 
 ## License
 
-MIT License, matching the license used in the author's other repositories.
+MIT License.
