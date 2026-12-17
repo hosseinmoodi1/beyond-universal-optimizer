@@ -195,8 +195,8 @@ We evaluate thirteen metaheuristic algorithms in three leagues. The four metapho
     \caption{Selected algorithms and parameter configurations (published default parameters, no per-problem tuning; standard population 30 except L-SHADE and CMA-ES).}
     \label{tab:algorithms}
     \small
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}p{0.13\textwidth}p{0.15\textwidth}p{0.55\textwidth}p{0.13\textwidth}@{}}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}p{0.12\textwidth}p{0.21\textwidth}p{0.48\textwidth}p{0.12\textwidth}@{}}
         \toprule
         \textbf{Algorithm} & \textbf{Category} & \textbf{Key Parameters} & \textbf{Population} \\
         \midrule
@@ -246,7 +246,7 @@ To rigorously assess the statistical significance and practical relevance of per
 
 \textbf{Overall ranking} across all five problems uses the Friedman test. For our setup ($k=13$ algorithms, $N=5$ problems) the maximum attainable $\chi^2$ is $N(k-1) = 60$. The obtained value is $\chi^2 = 47.20$ ($p \approx 4.3\times10^{-6}$, $k-1 = 12$ degrees of freedom), so the null hypothesis of equal performance is rejected.
 
-\textbf{Post-hoc analysis} uses the Nemenyi test. Following Demsar \cite{Demsar2006} and Nemenyi \cite{Nemenyi1963}, two algorithms are considered significantly different if $|R_i - R_j| > \text{CD}$, where $\text{CD} = q_{0.05}\sqrt{k(k+1)/(6N)} = 8.160$ for $k=13$, $N=5$. With only five problems the CD is large: at this level the Nemenyi test separates exactly seven pairs---CMA-ES (12.80) from DE, L-SHADE, PSO and AOA; MPA (11.00) from DE, L-SHADE and PSO. WOA (9.60) is not separated from any leader (difference to DE 7.40 < 8.160). It separates no pair among the top six algorithms. We therefore state that no tier structure can be established at $N=5$: the CD diagram (Figure~\ref{fig:cd_radar_combined}a) shows that only the bottom algorithms are separated from the leaders, and all finer distinctions in the text rest on the per-problem Wilcoxon tests, which use the 30 runs per problem and are far more powerful.
+\textbf{Post-hoc analysis} uses the Nemenyi test. Following Demsar \cite{Demsar2006} and Nemenyi \cite{Nemenyi1963}, two algorithms are considered significantly different if $|R_i - R_j| > \text{CD}$, where $\text{CD} = q_{0.05}\sqrt{k(k+1)/(6N)} = 8.160$ for $k=13$, $N=5$. With only five problems the CD is large: at this level the Nemenyi test separates exactly seven pairs---CMA-ES (12.80) from DE, L-SHADE, PSO and AOA; MPA (11.00) from DE, L-SHADE and PSO. WOA (9.60) is not separated from any leader (difference to DE 7.40 $<$ 8.160). It separates no pair among the top six algorithms. We therefore state that no tier structure can be established at $N=5$: the CD diagram (Figure~\ref{fig:cd_radar_combined}a) shows that only the bottom algorithms are separated from the leaders, and all finer distinctions in the text rest on the per-problem Wilcoxon tests, which use the 30 runs per problem and are far more powerful.
 
 \subsection{Experimental setup}
 
@@ -320,7 +320,7 @@ DE and L-SHADE tie for the best mean rank (2.20 each), followed by PSO (2.50). F
     \label{fig:cd_radar_combined}
 \end{figure}
 
-\textbf{Nemenyi outcome (CD $= 8.160$):} exactly seven pairs exceed the CD: CMA-ES (12.80) vs DE (2.20), L-SHADE (2.20), PSO (2.50) and AOA (4.50); MPA (11.00) vs DE, L-SHADE and PSO. WOA (9.60) is not separated from any leader (difference to DE 7.40 < 8.160). Every pair among the top six algorithms is \textbf{not} separated at the five-problem level. The finer per-problem distinctions reported below come from the Wilcoxon tests over 30 runs, which are the appropriate tool at this sample size.
+\textbf{Nemenyi outcome (CD $= 8.160$):} exactly seven pairs exceed the CD: CMA-ES (12.80) vs DE (2.20), L-SHADE (2.20), PSO (2.50) and AOA (4.50); MPA (11.00) vs DE, L-SHADE and PSO. WOA (9.60) is not separated from any leader (difference to DE 7.40 $<$ 8.160). Every pair among the top six algorithms is \textbf{not} separated at the five-problem level. The finer per-problem distinctions reported below come from the Wilcoxon tests over 30 runs, which are the appropriate tool at this sample size.
 
 The radar chart (Figure~\ref{fig:cd_radar_combined}b) averages the criteria within each league: Accuracy from the mean ranks, Reliability from the success rates, Stability from $1/(1+\text{CV})$, and Convergence Speed from $1-\text{AUC}_n$. Overall Performance in the chart is the composite of these four (see Supplementary S9.5), so Reliability enters it explicitly instead of duplicating the accuracy axis.
 

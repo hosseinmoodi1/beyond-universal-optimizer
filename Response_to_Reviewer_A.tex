@@ -9,7 +9,7 @@
 \usepackage{hyperref}
 
 \title{Response to Reviewer A\\
-\large Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks}
+\large Beyond the Universal Optimizer: In This Testbed, Search Mechanism Matters More Than League Label in Electronic Design Automation Benchmarks}
 \author{}
 \date{}
 
@@ -64,7 +64,8 @@
 \begin{itemize}[nosep]
   \item The budget is stated once as MaxFEs $=1000\times D$ and is used identically in the main text, S1, S2, and S9.
   \item The penalty is stated once as a single coefficient: $F(x)=f_{\text{nom}}(x)+1000\sum_j v_j(x)^2$. This appears in the problem formulations and in S1.
-  \item The toolchain is now explicit in the supplement: all models are closed-form analytical models at fixed operating conditions, and the runtimes are pure evaluation time.
+  \item The benchmark was moved from MATLAB to Python and re-run from scratch. Every number in the revised manuscript, every table, and every figure is therefore new: all 1950 runs (13 algorithms x 5 problems x 30 runs, seed \texttt{SeedSequence(20240901)}) were executed in Python with NumPy. This explains why the algorithm set, the problem dimensions, and the best designs differ from the earlier version.
+  \item The toolchain is now explicit in the supplement: all models are closed-form analytical models at fixed operating conditions (no SPICE or HSPICE simulation is used), and the runtimes are pure evaluation time. Operating conditions are fixed and listed per problem: temperature $T=27\,^{\circ}$C and the supply voltage $V_{DD}$ (1.8 V for E1 and E5, 1.0 V for E2, 1.2 V for E3, 0.8 V for E4); the process-variation parameters $\\sigma_{Vth}$ and $\\sigma_L$ are fixed values, not design variables.
   \item The CPU is stated as an Intel Core i7-6700HQ @ 2.60 GHz (4 cores / 8 threads), and runtime per run is reported as roughly 1.7 s (SMA on E3) to 11.4 s (GBO on E1).
 \end{itemize}
 
@@ -98,6 +99,7 @@
   \item The success rule is defined once: a run is successful under the engineering tolerance iff $\max_j v_j\le 10^{-3}$, and strictly feasible iff $v_j=0$ (implemented as $\le10^{-12}$). Both rates are reported in Table S2.
   \item The boundary cases are explained in S3: on E1 and E5 the constrained optimum lies on the boundary, so under the strict rule DE, L-SHADE, and PSO would read 0 although they reach the optimum to four decimals. With the $10^{-3}$ tolerance they read 1.00. Strictly feasible designs with $v_j=0$ are listed in Table S17 (E1: GA, 0.2911; E2: WOA, 0.6129; E3: DE, 0.4940; E4: WOA, 0.8681; E5: SMA, 0.4501).
   \item The penalty is a single soft coefficient of 1000, applied as a quadratic sum of violations, and is described in the problem formulations and in S1. We state plainly that this is a penalty, not a constraint-handling method, and that the feasibility rates depend on the choice of coefficient.
+  \item Three points raised by the reviewer are now stated separately. (a) Supplementary Table S17 lists every design variable, its range, the fixed operating conditions, and the achieved metrics for each problem. (b) Temperature $T=27\,^{\circ}$C, the supply voltage $V_{DD}$, and the process-variation parameters ($\\sigma_{Vth}$, $\\sigma_L$) are fixed operating conditions, not design variables; they are listed per problem in S1. (c) The number of design variables changed when the problem formulations were made consistent: E1 from 22 to 20, E2 from 10 to 6, E3 from 12 to 8, E4 from 13 to 6, and E5 from 17 to 14. Table 2 of the main text and S1 give the new dimensions.
   \item E5's physical plausibility is addressed as a limitation: the reported NF (0.66 dB), IIP3 (+21 dBm at 5 mW), and figure of merit (K = 17.6) sit outside the range typical of a practical receiver, so E5 should be read as a stress test of the ranking procedure rather than as a realistic design target. This is stated in the Conclusion as a limitation on the E5 interpretation (it is not the paper's fifth limitation, which concerns E2-E4, where most constraints are inactive at the optimum).
 \end{itemize}
 
