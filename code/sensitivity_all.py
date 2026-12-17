@@ -10,7 +10,7 @@ Run from project root: python sensitivity_all.py
 """
 import os, sys, csv, time, subprocess
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "Revised_Python", "code"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from problems import PROBLEMS, evaluate_unit
 from algorithms import ALGORITHMS
 
@@ -88,11 +88,15 @@ if __name__ == "__main__":
             except Exception as e:
                 print("launch failed", e, flush=True)
     rows = sorted(rows)
-    with open(os.path.join(here, "sensitivity_all.csv"), "w") as fh:
+    _dat = os.path.join(here, "..", "data")
+    _dat = _dat if os.path.isdir(_dat) else here
+    with open(os.path.join(_dat, "sensitivity_all.csv"), "w") as fh:
         fh.write("problem,algorithm,budget_per_dim,population,median,mean_time_s\n")
         for r in rows:
             fh.write(r + "\n")
-    with open(os.path.join(here, "tables_sensitivity.tex"), "w") as fh:
+    _tab = os.path.join(here, "..", "tables")
+    _tab = _tab if os.path.isdir(_tab) else here
+    with open(os.path.join(_tab, "tables_sensitivity.tex"), "w") as fh:
         fh.write("\\begin{longtable}{@{}lllccc@{}}\n\\toprule\n")
         fh.write("\\textbf{Problem} & \\textbf{Algorithm} & \\textbf{Budget ($\\times D$)} & \\textbf{Pop.} & \\textbf{Median} & \\textbf{Time/run (s)} \\\\\n\\midrule\n\\endfirsthead\n\\toprule\n\\textbf{Problem} & \\textbf{Algorithm} & \\textbf{Budget ($\\times D$)} & \\textbf{Pop.} & \\textbf{Median} & \\textbf{Time/run (s)} \\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n")
         cur = None

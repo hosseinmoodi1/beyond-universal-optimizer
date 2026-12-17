@@ -46,7 +46,7 @@ implementation and its own benchmarks.
 Thirteen metaheuristic algorithms in three leagues (Metaphor-based, Math-based,
 Classic) are benchmarked on five analog and mixed-signal circuit sizing problems.
 All models are closed-form analytical models at fixed operating conditions; no
-SPICE simulation is run. Each algorithm runs 30 times per problem with a budget
+circuit simulator is run. Each algorithm runs 30 times per problem with a budget
 of 1000 x D function evaluations and a single penalty coefficient of 1000. The
 main result is that, in this testbed, the search mechanism predicts performance
 more closely than the league label: DE and L-SHADE tie for the best mean rank
@@ -90,7 +90,7 @@ study uses `SeedSequence(20250101).spawn(1950)`. The budget is
 
 ## Notes and limitations
 
-- All models are closed-form analytical models; there is no SPICE or ngspice simulation in this work, and runtimes are pure evaluation time.
+- All models are closed-form analytical models; no circuit simulator is used in this work, and runtimes are pure evaluation time.
 - Several best designs sit on the variable bounds, and all algorithms clip to the unit cube. A shifted-range or reflection control was not run, so part of the mechanism association could be a bound-handling effect. This is stated as a limitation in the paper.
 - E5 is a stress test, not a validated hardware design case; its metrics are not validated against measurements.
 - The paper uses medians rather than means because a few failed runs would otherwise dominate the mean. Ties use a 1e-4 relative tolerance.

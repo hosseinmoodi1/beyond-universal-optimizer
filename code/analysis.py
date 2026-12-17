@@ -47,7 +47,10 @@ LEAGUE = {a[0]: a[1] for a in ALGORITHMS}
 VTOL = 1e-3
 VTOL_STRICT = 1e-12
 
-with open(os.path.join(HERE, "..", "results", "raw", "raw_results.pkl"), "rb") as fh:
+_RAW_CAND = [os.path.join(HERE, "..", "data", "raw_results.pkl"),
+             os.path.join(HERE, "..", "results", "raw", "raw_results.pkl")]
+_RAW_PATH = next(q for q in _RAW_CAND if os.path.exists(q))
+with open(_RAW_PATH, "rb") as fh:
     RAW = pickle.load(fh)
 res = {(pid, ai): out for pid, ai, out in RAW["results"]}
 
@@ -147,10 +150,13 @@ for p in PID:
         BESTDESIGN[(p, n)] = dict(run=bi + 1, fit=float(c), feas=bool(np.max(v) <= VTOL_STRICT),
                                   x=x, metrics=m)
 
-OUT = os.path.join(HERE, "..", "results")
+_TAB = os.path.join(HERE, "..", "tables")
+OUT = _TAB if os.path.isdir(_TAB) else os.path.join(HERE, "..", "results")
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(os.path.join(HERE, "..", "figures"), exist_ok=True)
 FIG = os.path.join(HERE, "..", "figures")
+_DAT = os.path.join(HERE, "..", "data")
+OUTD = _DAT if os.path.isdir(_DAT) else OUT
 
 def fmt(v):
     if abs(v) >= 100:
@@ -160,11 +166,11 @@ def fmt(v):
 summary = dict(names=NAMES, league=LEAGUE, meanrank=MEANRANK, rank=RANK, chi2=chi2,
                p=p_chi, CD=float(CD), k=k, N=N,
                median=MED, auc=AUC, auc_norm=AUC_N)
-with open(os.path.join(OUT, "summary_stats.pkl"), "wb") as fh:
+with open(os.path.join(OUTD, "summary_stats.pkl"), "wb") as fh:
     pickle.dump(summary, fh)
 
 # ------------------------------------------------------------------ CSVs (Tables S2-S6 data)
-with open(os.path.join(OUT, "table_S2_S6.csv"), "w", newline="") as fh:
+with open(os.path.join(OUTD, "table_S2_S6.csv"), "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["problem", "algorithm", "league", "best", "mean", "std", "median", "worst",
                 "success_rate", "success_rate_strict", "mean_time_s"])
@@ -304,11 +310,13 @@ with open(os.path.join(OUT, "tables_auc_raw.tex"), "w") as fh:
     for n in NAMES:
         fh.write(f"{esc(n)} & " + " & ".join(f"{AUC[(p, n)]:.3f}" for p in PID) + "\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
-with open(os.path.join(OUT, "tables_a12.tex"), "w") as fh:
+TABNO = {"E1": "S10", "E2": "S11", "E3": "S12", "E4": "S13", "E5": "S14"}
+with open(os.path.join(OUT, "tables_a12.tex"), "w", encoding="utf-8") as fh:
     for p in PID:
-        fh.write(f"\\textbf{{A12 for {p}}} (entry $(X,Y)$ = $P(X \\text{{ beats }} Y)$, lower fitness wins; $A_{{12}}(X,Y)=1-A_{{12}}(Y,X)$).\\\\\n")
-        fh.write("\\footnotesize\\setlength{\\tabcolsep}{2.2pt}\n\\begin{tabular}{l" + "c" * k + "}\n\\toprule\n & " +
-                 " & ".join(esc(n) for n in NAMES) + "\\\\\n\\midrule\n")
+        fh.write("\\begin{table}[H]\n\\centering\n")
+        fh.write("\\caption{\\textbf{Supplementary Table " + TABNO[p] + ":} Vargha--Delaney $A_{12}$ effect-size matrix for " + p + ". Entry $(X,Y)$ is $A_{12}(X,Y)=P(X\\text{ beats }Y)$ on the 30 final fitness values (lower fitness wins). Effect-size thresholds (S7 legend): large $>0.71$, medium $>0.64$, small $>0.56$.}\n")
+        fh.write("\\label{tab:" + TABNO[p] + "_a12_" + p + "}\n\\small\n")
+        fh.write("\\begin{tabular}{l" + "c" * k + "}\n\\toprule\n & " + " & ".join(esc(n) for n in NAMES) + "\\\\\n\\midrule\n")
         for i, n1 in enumerate(NAMES):
             cells = []
             for j, n2 in enumerate(NAMES):
@@ -319,13 +327,14 @@ with open(os.path.join(OUT, "tables_a12.tex"), "w") as fh:
                     v = PAIR[(p, a, b)]["a12"] if n1 == a else 1.0 - PAIR[(p, a, b)]["a12"]
                     cells.append(f"{v:.2f}")
             fh.write(f"{esc(n1)} & " + " & ".join(cells) + "\\\\\n")
-        fh.write("\\bottomrule\n\\end{tabular}\n\n")
+        fh.write("\\bottomrule\n\\end{tabular}\n\\end{table}\n\n")
 
 # Holm-adjusted p-value matrices (Tables S10b-S14b)
-with open(os.path.join(OUT, "tables_holm.tex"), "w") as fh:
+with open(os.path.join(OUT, "tables_holm.tex"), "w", encoding="utf-8") as fh:
     for p in PID:
-        fh.write(f"\\textbf{{Holm-adjusted $p$-values for {p}}} (Wilcoxon rank-sum over 78 pairs; bold $p<0.05$).\\\\\n")
-        fh.write("\\footnotesize\\setlength{\\tabcolsep}{2.2pt}\n")
+        fh.write("\\begin{table}[H]\n\\centering\n")
+        fh.write("\\caption{\\textbf{Supplementary Table " + TABNO[p] + "b:} Holm-adjusted Wilcoxon rank-sum $p$-values for " + p + " (78 pairs per problem; bold $p<0.05$).}\n")
+        fh.write("\\label{tab:" + TABNO[p] + "b_holm_" + p + "}\n\\small\n")
         fh.write("\\begin{tabular}{l" + "c" * k + "}\n\\toprule\n & " + " & ".join(esc(n) for n in NAMES) + "\\\\\n\\midrule\n")
         for i, n1 in enumerate(NAMES):
             cells = []
@@ -338,10 +347,10 @@ with open(os.path.join(OUT, "tables_holm.tex"), "w") as fh:
                     s = f"{v:.3f}" if v >= 0.001 else "<.001"
                     cells.append(f"\\best{{{s}}}" if v < 0.05 else s)
             fh.write(f"{esc(n1)} & " + " & ".join(cells) + "\\\\\n")
-        fh.write("\\bottomrule\n\\end{tabular}\n\n")
+        fh.write("\\bottomrule\n\\end{tabular}\n\\end{table}\n\n")
 
 # Wilcoxon significant pairs (Holm) per problem - text file for manuscript wording
-with open(os.path.join(OUT, "wilcoxon_significant.txt"), "w") as fh:
+with open(os.path.join(OUTD, "wilcoxon_significant.txt"), "w") as fh:
     for p in PID:
         sig = [(a, b, d["padj"]) for (pp, a, b), d in PAIR.items() if pp == p and d["padj"] < 0.05]
         fh.write(f"{p}: {len(sig)} of {k*(k-1)//2} pairs significant after Holm\n")

@@ -56,7 +56,10 @@ if __name__ == "__main__":
             results = list(ex.map(run_block, tasks))
     except Exception as e:  # pragma: no cover
         print("pool failed, serial:", e); results = [run_block(t) for t in tasks]
-    dest = a.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "raw", "raw_results.pkl")
+    _OUT_D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+    if not os.path.isdir(_OUT_D):
+        _OUT_D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "raw")
+    dest = a.out or os.path.join(_OUT_D, "raw_results.pkl")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "wb") as fh:
         pickle.dump(dict(results=results, runs=RUNS, maxfes_per_dim=MAXFES_PER_DIM), fh)
