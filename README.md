@@ -10,16 +10,15 @@ Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
 
 | Path | Contents |
 | --- | --- |
-| `REVISED_Main.tex` / `.pdf` | Main manuscript (LaTeX source and compiled PDF, 22 pages) |
-| `REVISED_Supplementary.tex` / `.pdf` | Supplementary material (LaTeX source and compiled PDF, 28 pages) |
-| `REVISED_Main_FA.tex` / `.pdf` | Persian (Farsi) translation of the main manuscript |
-| `Response_to_Reviewer_A.tex` / `.pdf` | Point-by-point response to Reviewer A |
-| `tables/` | LaTeX table fragments included by the supplement |
-| `code/` | Python code that regenerates every table and figure |
+| `code/` | Python code that runs the experiments and regenerates every table and figure |
 | `data/raw_results.pkl` | Raw results of all 1950 runs (13 algorithms x 5 problems x 30 runs) |
 | `data/*.csv` | Machine-readable summaries and the sensitivity study |
 | `figures/` | All figures used in the manuscript |
-| `Supplementary_Package.zip` | Bundled copy of code, data, figures, tables, and both sources |
+| `tables/` | LaTeX table fragments used by the supplementary material |
+| `README.md` | This file |
+
+The manuscript source, the compiled PDFs, the Persian translation, and the response
+letter are not included here. They are published separately.
 
 ## Method in one paragraph
 
