@@ -4,9 +4,9 @@ Code and data for:
 
 **Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks**
 
-This repository holds the reproducible code and supporting data for the paper. The
-manuscript source, the compiled PDFs, the Persian translation, and the response
-letter are published separately.
+This repository holds the reproducible code and supporting data, the
+response letter, the cover letter to the editor, and the main manuscript and
+Persian translation.
 
 Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
 
@@ -19,6 +19,8 @@ Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
 | `data/*.csv` | Machine-readable summaries and the sensitivity study |
 | `figures/` | All figures used in the manuscript |
 | `tables/` | LaTeX table fragments used by the supplementary material |
+| `Editor_Cover_Letter.tex` / `.pdf` | Cover letter to the editor summarizing the changes |
+| `Response_to_Reviewer_A.tex` / `.pdf` | Point-by-point response to Reviewer A |
 | `README.md` | This file |
 
 ## Method in one paragraph

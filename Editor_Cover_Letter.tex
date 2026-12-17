@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\title{Cover Letter to the Editor\\
+\large Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Dear Editor,
+
+\medskip
+
+We thank you for the opportunity to revise our manuscript, ``Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks.'' We appreciate the careful reports and the time the reviewers spent on our work. This letter summarizes the changes we made, what remains open, and where the data and code are.
+
+\medskip
+\noindent\textbf{Summary of the changes.}
+
+\begin{enumerate}[nosep]
+  \item \textbf{Reproducibility.} We now provide a single entry point for the experiments and for the analysis, with an explicit seed and the full raw data file. Every number in the paper can be regenerated from the code and the data.
+  \item \textbf{Memory, population, and algorithms.} We stated the resource-use and iteration rules once, in one place, instead of repeating them inconsistently.
+  \item \textbf{Budget, penalty, and toolchain.} The budget is now stated once as MaxFEs $=1000\times D$ and used identically in the main text and the supplement. The penalty is stated once as a single coefficient, $F(x)=f_{\mathrm{nom}}(x)+1000\sum_j v_j(x)^2$. We also made the toolchain explicit: all models are closed-form analytical models at fixed operating conditions, and runtimes are pure evaluation time.
+  \item \textbf{Data consistency.} We corrected three statistical values and re-derived them from the raw data: the Friedman statistic is $\chi^2=47.20$ (was 49.31), the Iman--Davenport statistic is $F=14.75$ with $(12,48)$ degrees of freedom (was 13.99), and the Nemenyi post-hoc list now has exactly seven separated pairs (CMA-ES vs DE, L-SHADE, PSO, and AOA; and MPA vs DE, L-SHADE, and PSO). The mean ranks, the best designs per problem, and the Wilcoxon counts were also aligned.
+  \item \textbf{Feasibility.} We defined the feasibility rule once and distinguished the strict and tolerance interpretations. We kept the penalty-based ranking and noted where a constraint-based ranking would be needed.
+  \item \textbf{Statistics.} We corrected the statistics, made the Nemenyi pair list consistent across the main text and the supplement, and reported effect sizes with the tolerance used for ties.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Points we acknowledge but have not fully resolved.}
+
+\begin{enumerate}[nosep]
+  \item A clipping or boundary-effect control (shifted range or reflection) for all thirteen algorithms was not run. Because all algorithms clip to the unit cube and several best designs sit on the bounds, part of the association between mechanism and performance could be a bound-handling effect.
+  \item A Deb-style or other constraint-dominated ranking was not run alongside the penalized ranking, so we cannot yet show whether the ordering changes when feasibility is handled by constraint domination.
+  \item The Wilcoxon and $A_{12}$ tests use a tolerance; gaps below $10^{-4}$ are treated as ties. We did not add a tolerance-aware effect-size model.
+  \item The E5 problem is a stress test, not a validated hardware design case; its metrics were not validated against measurements.
+  \item The ``league versus mechanism'' question is not quantified with a formal test (for example Kruskal--Wallis on league labels or a variance-components model).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Work that remains open.}
+
+\begin{enumerate}[nosep]
+  \item The clipping control run, which would test the bound-handling confound directly.
+  \item A constrained-ranking run, to test whether the ordering changes under constraint domination.
+  \item Tolerance-aware effect sizes for Wilcoxon/$A_{12}$.
+  \item Validation of E5 against independent measurements, or an explicit retraction of E5 as a design case.
+  \item A formal league-versus-mechanism test.
+  \item Visual proofing of the final PDFs by the authors.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Author list.} The manuscript now lists three authors: Hossein Moodi, Seyyed Mohammad Razavi, and Esmaeil Hadavandi. One former co-author is no longer listed; the name does not appear anywhere in the revised manuscript, the supplement, or the response letter.
+
+\medskip
+\noindent\textbf{Data and code availability.} All data and code needed to reproduce the results are available at \url{https://github.com/hosseinmoodi1/beyond-universal-optimizer}. The repository contains the experiment and analysis code, the raw results file, the summary CSV files, the figures, and the table fragments.
+
+\medskip
+\noindent We believe the revised manuscript is clearer and more reproducible. We would be glad to add the clipping control or a constrained-ranking run if the reviewer considers either necessary for acceptance.
+
+\medskip
+\noindent Sincerely,\\[0.5em]
+Hossein Moodi, on behalf of the authors
+
+\end{document}
