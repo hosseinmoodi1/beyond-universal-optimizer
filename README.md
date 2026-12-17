@@ -1,8 +1,12 @@
 # Beyond the Universal Optimizer
 
+Code and data for:
+
 **Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks**
 
-This repository contains the full source, data, code, and compiled PDFs for the revised manuscript and its supplementary material.
+This repository holds the reproducible code and supporting data for the paper. The
+manuscript source, the compiled PDFs, the Persian translation, and the response
+letter are published separately.
 
 Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
 
@@ -17,12 +21,19 @@ Author and maintainer: Hossein Moodi (GitHub: `hosseinmoodi1`).
 | `tables/` | LaTeX table fragments used by the supplementary material |
 | `README.md` | This file |
 
-The manuscript source, the compiled PDFs, the Persian translation, and the response
-letter are not included here. They are published separately.
-
 ## Method in one paragraph
 
-Thirteen metaheuristic algorithms in three leagues (Metaphor-based, Math-based, Classic) are benchmarked on five analog and mixed-signal circuit sizing problems. All models are closed-form analytical models at fixed operating conditions; no SPICE simulation is run. Each algorithm runs 30 times per problem with a budget of 1000 x D function evaluations and a single penalty coefficient of 1000. The main result is that, in this testbed, the search mechanism predicts performance more closely than the league label: DE and L-SHADE tie for the best mean rank (2.20), followed by PSO (2.50), while CMA-ES and MPA are separated from the leaders by the Nemenyi test. A sensitivity study shows the leading group is stable in composition across budget and population changes, and that the ranking at 1000 x D is largely a convergence-speed effect.
+Thirteen metaheuristic algorithms in three leagues (Metaphor-based, Math-based,
+Classic) are benchmarked on five analog and mixed-signal circuit sizing problems.
+All models are closed-form analytical models at fixed operating conditions; no
+SPICE simulation is run. Each algorithm runs 30 times per problem with a budget
+of 1000 x D function evaluations and a single penalty coefficient of 1000. The
+main result is that, in this testbed, the search mechanism predicts performance
+more closely than the league label: DE and L-SHADE tie for the best mean rank
+(2.20), followed by PSO (2.50), while CMA-ES and MPA are separated from the
+leaders by the Nemenyi test. A sensitivity study shows the leading group is
+stable in composition across budget and population changes, and that the ranking
+at 1000 x D is largely a convergence-speed effect.
 
 ## Key results
 
@@ -41,7 +52,7 @@ Requirements: Python 3.14, NumPy 2.4, SciPy 1.18.
    python code/run_experiments.py
    ```
 
-2. Regenerate all tables, macros, and figures from the raw data:
+2. Regenerate all tables and figures from the raw data:
 
    ```
    python code/analysis.py
@@ -53,19 +64,9 @@ Requirements: Python 3.14, NumPy 2.4, SciPy 1.18.
    python code/sensitivity_all.py
    ```
 
-Seeds: the main runs use `SeedSequence(20240901).spawn(1950)`; the sensitivity study uses `SeedSequence(20250101).spawn(1950)`. The budget is `MaxFEs = 1000 x D`, the penalty coefficient is 1000, and there are 30 runs per problem.
-
-## Compiling the LaTeX
-
-From the repository root:
-
-```
-xelatex REVISED_Main.tex
-xelatex REVISED_Supplementary.tex
-xelatex REVISED_Main_FA.tex
-```
-
-Run each twice so references and the table of contents settle. The supplementary includes the table fragments from `tables/`.
+Seeds: the main runs use `SeedSequence(20240901).spawn(1950)`; the sensitivity
+study uses `SeedSequence(20250101).spawn(1950)`. The budget is
+`MaxFEs = 1000 x D`, the penalty coefficient is 1000, and there are 30 runs per problem.
 
 ## Notes and limitations
 
@@ -73,7 +74,6 @@ Run each twice so references and the table of contents settle. The supplementary
 - Several best designs sit on the variable bounds, and all algorithms clip to the unit cube. A shifted-range or reflection control was not run, so part of the mechanism association could be a bound-handling effect. This is stated as a limitation in the paper.
 - E5 is a stress test, not a validated hardware design case; its metrics are not validated against measurements.
 - The paper uses medians rather than means because a few failed runs would otherwise dominate the mean. Ties use a 1e-4 relative tolerance.
-- The Persian translation is a translation, not a sentence-by-sentence mirror of the English; a few phrasings differ.
 
 ## License
 
