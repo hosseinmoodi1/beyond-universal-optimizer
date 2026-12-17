@@ -1,0 +1,144 @@
+\textbf{E1 (Two-Stage CMOS Op-Amp)} --- best feasible: GA (run 15, fitness 0.2911, feasible: true).\\
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+W1 & [1, 100] um & 1.688 um \\
+W2 & [1, 100] um & 1.686 um \\
+W3 & [1, 100] um & 1.167 um \\
+W4 & [1, 100] um & 1.41 um \\
+W5 & [1, 100] um & 58.11 um \\
+W6 & [1, 100] um & 1.007 um \\
+W7 & [1, 100] um & 1.006 um \\
+W8 & [1, 100] um & 1.272 um \\
+L1 & [180, 1e+03] nm & 180 nm \\
+L2 & [180, 1e+03] nm & 193.7 nm \\
+L3 & [180, 1e+03] nm & 221.5 nm \\
+L4 & [180, 1e+03] nm & 203.8 nm \\
+L5 & [180, 1e+03] nm & 180 nm \\
+L6 & [180, 1e+03] nm & 180 nm \\
+L7 & [180, 1e+03] nm & 216.6 nm \\
+L8 & [180, 1e+03] nm & 180 nm \\
+Ibias & [1, 500] uA & 3.987 uA \\
+Cc & [0.1, 10] pF & 0.1 pF \\
+Vbias1 & [0.5, 1.2] V & 0.53 V \\
+Vbias2 & [0.5, 1.2] V & 0.53 V \\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Fixed conditions:} T\_c (degC) $= 27$, VDD (V) $= 1.8$}\\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Metrics:} Gain worst (dB) $= 76.7$, GBW worst (MHz) $= 52.4$, PM worst (deg) $= 81.7$, PSRR worst (dB) $= 64.7$, Power (mW) $= 0.254$, SR worst (V/us) $= 39.9$}\\
+\end{longtable}
+
+\textbf{E2 (6T CMOS SRAM Cell)} --- best feasible: WOA (run 8, fitness 0.6129, feasible: true).\\
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Wpd & [100, 2e+03] nm & 769.5 nm \\
+Wpu & [100, 2e+03] nm & 100 nm \\
+Wax & [100, 2e+03] nm & 201.6 nm \\
+Lpd & [45, 250] nm & 45 nm \\
+Lpu & [45, 250] nm & 45 nm \\
+Lax & [45, 250] nm & 45 nm \\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Fixed conditions:} VDD (V) $= 1$, T\_c (degC) $= 27$, sigma\_Vth (mV) $= 25$, sigma\_L (nm) $= 2$}\\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Metrics:} Read SNM worst (mV) $= 315$, Write margin worst (mV) $= 218$, Yield (\%) $= 100$, MC SNM min (mV) $= 321$}\\
+\end{longtable}
+
+\textbf{E3 (LC Voltage-Controlled Oscillator)} --- best feasible: DE (run 1, fitness 0.4940, feasible: true).\\
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Wn & [1, 200] um & 1 um \\
+Wp & [1, 200] um & 1 um \\
+Lind & [0.5, 10] nH & 10 nH \\
+Ibias & [10, 1e+04] uA & 506.7 uA \\
+Cvar & [50, 2e+03] fF & 429.8 fF \\
+Cfix & [10, 1e+03] fF & 10 fF \\
+Rbias & [100, 5e+04] Ohm & 5e+04 Ohm \\
+QL & [5, 25] -- & 25 -- \\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Fixed conditions:} T\_c (degC) $= 27$, VDD (V) $= 1.2$, sigma\_L $= 0.05$, sigma\_C $= 0.03$}\\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Metrics:} f0 (GHz) $= 2.4$, PN@1MHz (dBc/Hz) $= -129$, Tuning range (\%) $= 43.3$, Power (mW) $= 0.608$, Startup margin $= 4.64$}\\
+\end{longtable}
+
+\textbf{E4 (FinFET 6T-SRAM with Aging)} --- best feasible: WOA (run 3, fitness 0.8681, feasible: true).\\
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+fin\_pd & [1, 10] fin & 2 fin \\
+fin\_pu & [1, 10] fin & 1 fin \\
+fin\_ax & [1, 10] fin & 1 fin \\
+Lpd & [10, 40] nm & 24.41 nm \\
+Lpu & [10, 40] nm & 40 nm \\
+Lax & [10, 40] nm & 37.13 nm \\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Fixed conditions:} VDD (V) $= 0.8$, Tox (nm) $= 1$, T\_c (degC) $= 27$, Ageing (yr) $= 10$, sigma\_Vth (mV) $= 25$, sigma\_L (nm) $= 1$, sigma\_W (fin) $= 0.3$}\\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Metrics:} SNM fresh (mV) $= 220$, SNM aged 10yr (mV) $= 218$, WM fresh (mV) $= 160$, Yield fresh (\%) $= 99$}\\
+\end{longtable}
+
+\textbf{E5 (2.4 GHz RF CMOS Cascode LNA)} --- best feasible: SMA (run 7, fitness 0.4501, feasible: true).\\
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Range} & \textbf{Best value}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+W1 & [50, 500] um & 500 um \\
+W2 & [50, 500] um & 500 um \\
+Lg & [0.5, 10] nH & 0.5 nH \\
+Ls & [0.1, 2] nH & 0.4121 nH \\
+Ld & [1, 20] nH & 20 nH \\
+Cg & [1, 10] pF & 4.398 pF \\
+Cd & [0.1, 5] pF & 0.1 pF \\
+Rbias & [1, 50] kOhm & 50 kOhm \\
+Ibias & [1, 20] mA & 2.822 mA \\
+Vgate & [0.5, 1.5] V & 1.5 V \\
+Cex & [0.1, 5] pF & 0.1 pF \\
+Rload & [50, 500] Ohm & 91.79 Ohm \\
+Ltrace & [0.05, 2] nH & 0.05 nH \\
+Cpad & [10, 200] fF & 10 fF \\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Fixed conditions:} T\_c (degC) $= 27$, VDD (V) $= 1.8$, f0 (GHz) $= 2.4$}\\
+\midrule
+\multicolumn{3}{@{}p{15cm}@{}}{\textbf{Metrics:} NF (dB) $= 0.658$, S21 worst (dB) $= 14.1$, S11 worst (dB) $= -31.6$, S22 worst (dB) $= -10$, K worst $= 17.6$, Power (mW) $= 5.08$, IIP3 (dBm) $= 21.1$}\\
+\end{longtable}
+

@@ -1,0 +1,169 @@
+﻿\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\title{Response to Reviewer A\\
+\large Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts Performance in Electronic Design Automation Benchmarks}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent We thank Reviewer A for a careful reading. All six issues raised have been addressed. Below we list, issue by issue, what was wrong, what we changed, and where the change appears. We then list the points we acknowledge but have not fully resolved, and the work that remains open. No issue is silently dropped.
+
+\medskip
+\noindent\textbf{Note on status.} The revised main text is \texttt{REVISED\_Main.tex} (22 pages) and the revised supplement is \texttt{REVISED\_Supplementary.tex} (28 pages). Both compile with zero errors. The numerical values below were re-derived from the raw data file \texttt{data/raw\_results.pkl} by \texttt{code/analysis.py}, which regenerates every table and figure. The sensitivity numbers come from \texttt{code/sensitivity\_all.py} and \texttt{data/sensitivity\_all.csv}.
+
+\section*{Issue 1: Reproducibility}
+
+\textbf{Reviewer A's concern.} The code and parameters were incomplete, so a reader could not rerun the study.
+
+\textbf{What was wrong.} The earlier package did not carry a single, runnable script that regenerates every table and figure from one raw-data file, and the parameter table did not state the population and iteration rules in one place.
+
+\textbf{What we changed.}
+\begin{itemize}[nosep]
+  \item We added a single entry point, \texttt{code/analysis.py}, which reads \texttt{data/raw\_results.pkl} (13 algorithms $\times$ 5 problems $\times$ 30 runs) and writes every table, macro, and figure. Re-running it reproduces all numbers in the revised manuscript.
+  \item The parameter rules are now stated once and used everywhere: budget MaxFEs $=1000\times D$; penalty coefficient $1000$; 30 runs per problem; population 30 except L-SHADE ($30\rightarrow4$) and CMA-ES ($\lambda=4+\lfloor 3\ln D\rfloor$); SA is single-solution. Table 3 (main) and Supplementary Table S1 (supplement) carry these settings.
+  \item The seed is explicit: \texttt{SeedSequence(20240901).spawn(1950)}, indexed by (algorithm, problem, run) through NumPy \texttt{default\_rng}.
+  \item The sensitivity study uses its own seed, \texttt{SeedSequence(20250101).spawn(1950)}, with 8 runs per cell, and is documented separately in S9.6.
+  \item The package \texttt{Supplementary\_Package.zip} contains the code, the raw data, the figures, the table fragments, both manuscripts, and the bibliography. It is rebuilt by \texttt{make\_package.py}.
+\end{itemize}
+
+\textbf{Status: fixed.}
+
+\section*{Issue 2: Memory, population, and algorithms}
+
+\textbf{Reviewer A's concern.} The memory footprint, the population size, and the set of algorithms were not reported consistently.
+
+\textbf{What was wrong.} Memory use was mentioned only in passing, and the iteration count was implied rather than defined.
+
+\textbf{What we changed.}
+\begin{itemize}[nosep]
+  \item Resource use is now reported as population size plus memory plus mean wall-clock time per run, together. CMA-ES stores a $D\times D$ covariance matrix; L-SHADE keeps an archive of at most $2.6N$ past solutions; SA stores one solution. This appears in the resource-use bullet of Section 2.2 and in Supplementary Table S1.
+  \item The iteration count is defined as MaxFEs/population (rounded by the stopping rule in the code), and is stated as a consequence of the budget, not as a free parameter. This appears in Section 2.1 and in the ``Common settings'' note under S1.
+  \item The memory figures in S1 are explicit: ``30 vectors ($30\times D$)'', ``1 solution ($O(D)$ memory)'', and the CMA-ES covariance entry with its $O(D^2)$ order.
+\end{itemize}
+
+\textbf{Status: fixed.}
+
+\section*{Issue 3: Budget, penalty, and toolchain consistency}
+
+\textbf{Reviewer A's concern.} The budget, the penalty term, and the simulation toolchain did not agree across the manuscript and the supplement.
+
+\textbf{What was wrong.} Several places used different budget or penalty wording.
+
+\textbf{What we changed.}
+\begin{itemize}[nosep]
+  \item The budget is stated once as MaxFEs $=1000\times D$ and is used identically in the main text, S1, S2, and S9.
+  \item The penalty is stated once as a single coefficient: $F(x)=f_{\text{nom}}(x)+1000\sum_j v_j(x)^2$. This appears in the problem formulations and in S1.
+  \item The toolchain is now explicit in the supplement: all models are closed-form analytical models at fixed operating conditions, and the runtimes are pure evaluation time.
+  \item The CPU is stated as an Intel Core i7-6700HQ @ 2.60 GHz (4 cores / 8 threads), and runtime per run is reported as roughly 1.7 s (SMA on E3) to 11.4 s (GBO on E1).
+\end{itemize}
+
+\textbf{Status: fixed.}
+
+\section*{Issue 4: Data consistency}
+
+\textbf{Reviewer A's concern.} The tables did not agree with one another, and one statistical value was wrong.
+
+\textbf{What was wrong.} Three concrete errors: the Friedman statistic, the Iman--Davenport statistic, and the composition of the Nemenyi-separated pairs.
+
+\textbf{What we changed.} The corrected values, re-derived from the raw data, are:
+\begin{itemize}[nosep]
+  \item Friedman $\chi^2 = 47.20$ (was 49.31). The between-group sum of squares is 780.16, and $\chi^2 = 12N\bar{R}-(3N(k+1))$ with $k=13$, $N=5$.
+  \item Iman--Davenport $F = 14.75$ with $(12,48)$ degrees of freedom (was 13.99), so $p \approx 1.0\times10^{-12}$ (was about $1.2\times10^{-11}$). The conversion is $F = \frac{(k-1)\chi^2}{N(k+1)-\chi^2}$.
+  \item The Nemenyi test has CD $=8.160$ ($q_{0.05}=3.313$, $k=13$, $N=5$). Exactly seven pairs are separated: CMA-ES vs DE, L-SHADE, PSO, and AOA; and MPA vs DE, L-SHADE, and PSO. WOA (9.60) is \emph{not} separated from DE (difference 7.40 $<$ 8.160). An earlier draft wrongly listed ``WOA vs DE'' as a separated pair while also stating that WOA is not separated from DE; that sentence has been removed.
+  \item The main-text Nemenyi sentence, S9.4, and the caption of the CD figure all state the same seven pairs.
+  \item CMA-ES cells at $5000\times D$ are reported as \texttt{nan} (singular covariance under clipping) and are excluded from every comparison; this is noted below Table S19.
+\end{itemize}
+
+\textbf{Status: fixed.}
+
+\section*{Issue 5: Feasibility}
+
+\textbf{Reviewer A's concern.} The feasibility definition was unclear, the penalty was not discussed, and E5 looked physically implausible.
+
+\textbf{What was wrong.} The strict vs.\ tolerance success rule was not stated early enough, and the penalty/constraint interaction was not explained.
+
+\textbf{What we changed.}
+\begin{itemize}[nosep]
+  \item The success rule is defined once: a run is successful under the engineering tolerance iff $\max_j v_j\le 10^{-3}$, and strictly feasible iff $v_j=0$ (implemented as $\le10^{-12}$). Both rates are reported in Table S2.
+  \item The boundary cases are explained in S3: on E1 and E5 the constrained optimum lies on the boundary, so under the strict rule DE, L-SHADE, and PSO would read 0 although they reach the optimum to four decimals. With the $10^{-3}$ tolerance they read 1.00. Strictly feasible designs with $v_j=0$ are listed in Table S17 (E1: GA, 0.2911; E2: WOA, 0.6129; E3: DE, 0.4940; E4: WOA, 0.8681; E5: SMA, 0.4501).
+  \item The penalty is a single soft coefficient of 1000, applied as a quadratic sum of violations, and is described in the problem formulations and in S1. We state plainly that this is a penalty, not a constraint-handling method, and that the feasibility rates depend on the choice of coefficient.
+  \item E5's physical plausibility is addressed as a limitation: the reported NF (0.66 dB), IIP3 (+21 dBm at 5 mW), and figure of merit (K = 17.6) sit outside the range typical of a practical receiver, so E5 should be read as a stress test of the ranking procedure rather than as a realistic design target. This is stated in the Conclusion (fifth limitation).
+\end{itemize}
+
+\textbf{Status: fixed (definition and reporting); the penalty-vs-constraint point is acknowledged but not fully resolved, see below.}
+
+\section*{Issue 6: Statistics}
+
+\textbf{Reviewer A's concern.} The test statistics and the post-hoc conclusions were inconsistent.
+
+\textbf{What was wrong.} The $\chi^2$ and $F$ values were wrong, and the Nemenyi pair list contradicted itself.
+
+\textbf{What we changed.} See Issue 4 above: $\chi^2=47.20$, $F=14.75$ with $(12,48)$ df, $p\approx1.0\times10^{-12}$, and exactly seven separated pairs as listed. The per-problem Wilcoxon counts after Holm correction are E1 63/78, E2 51/78, E3 69/78, E4 55/78, E5 64/78, and these are consistent with the text and with the Holm matrices (S10b--S14b). The $A_{12}$ matrices are in S10--S14 with the effect-size superscripts defined in the S7 legend.
+
+\textbf{Status: fixed.}
+
+\section*{Points acknowledged but not fully addressed}
+
+The following are real weaknesses. We state them so that the revision is honest, and we say what would be needed to resolve each.
+
+\subsection*{5.1 Clipping / boundary effect (most important)}
+Nearly all variables in several problems sit on the unit-cube bounds; on E5 this includes W1, W2, Lg, Ld, Vgate, Rbias, Cd, and Cex. All algorithms here clip to $[0,1]^D$, and the budget is spent on clipped points. A shifted-range or reflection control has not been run, so we cannot separate ``the search mechanism matters'' from ``the clipping strategy matters''. The Conclusion says this directly: the mechanism association may partly be a bound-handling effect. We did not add the control run, because it would require re-running all 1950 runs under a different boundary rule and re-generating every table.
+
+\subsection*{5.2 Deb's feasibility-first ranking}
+Ranks are assigned by median fitness, with the penalty included in the fitness. Because the penalty is large (1000), a design that is slightly infeasible can be ranked as if it were worse than a clearly feasible but poorer design. We use a fixed single coefficient and do not solve a constrained ranking problem (for example, a Deb-style constraint domination rule). The consequence is that the ranks measure penalized fitness, not feasible performance alone. The strict success rates in Table S2 are the correct companion view, and we report them.
+
+\subsection*{5.3 Wilcoxon and $A_{12}$ without a tolerance}
+Several pairwise tests produce $A_{12}=1.00$ with a median gap of only $10^{-7}$ (for example L-SHADE vs DE on E1). With no tolerance, these are reported as complete separation, which overstates the practical difference. This is inconsistent with our $10^{-4}$ relative-tolerance tie rule used for ranks. We have not changed the test, because the tests are defined on the raw 30 values and the tolerance rule is defined on the medians; the two are different objects. We flag the inconsistency and recommend that readers treat $A_{12}=1.00$ gaps below $10^{-4}$ as ties.
+
+\subsection*{5.4 Heavy tails}
+Medians are used instead of means precisely because a few failed runs (large penalty) would dominate the mean. But the median also hides the upper tail: on E4, PSO has a worst-case value of 1.2027, well above its median. We report worst-case values in Table S2 but do not model the tail, so statements about ``typical'' performance may not describe the worst run a user would see.
+
+\subsection*{5.5 E5 metric validation}
+As noted in Issue 5, the E5 metrics (NF, IIP3, K) are not validated against measured or simulated hardware. E5 is a stress test, not a validated design case. We have not added a hardware or measurement check, which would be the only way to close this.
+
+\subsection*{5.6 ``League vs mechanism'' is not quantified}
+The title claims that the search mechanism matters more than the league label. The evidence is comparative (which algorithms lead, on which problems) plus the observation that the leading group spans leagues. We have not run a formal test that partitions variance into league and mechanism components (for example, a Kruskal--Wallis test on league labels, or a variance-components model). So the claim is supported by pattern and by the stability of the leading group, not by a quantified decomposition. The sensitivity study shows the leading group (DE, L-SHADE, PSO) is stable across budget and population, but that is stability, not a league-versus-mechanism test.
+
+\section*{What remains open}
+
+\begin{enumerate}[nosep]
+  \item \textbf{Clipping control run} (reflection or shifted range) for all 13 algorithms, which would let us test the bound-handling confound directly.
+  \item \textbf{Deb-style or other constrained ranking} alongside the penalized-fitness ranking, to show whether the ordering changes when feasibility is handled by constraint domination.
+  \item \textbf{Tolerance-aware effect sizes} for Wilcoxon/$A_{12}$, or an explicit statement that gaps below $10^{-4}$ are ties.
+  \item \textbf{E5 validation} against independent measurements or an independent calculation, or an explicit retraction of E5 as a design case.
+  \item \textbf{A formal league-versus-mechanism test} (e.g.\ Kruskal--Wallis on league labels, or a variance-components model).
+  \item \textbf{Persian translation alignment} the translation \texttt{REVISED\_Main\_FA.tex} now carries the corrected statistics and the seven-pair Nemenyi list, but it is a translation rather than a sentence-by-sentence mirror of the English, so a few phrasings (for example the order of algorithms in Section 2.2) still differ.
+  \item \textbf{Visual inspection} of the final PDFs by the authors; we compiled both files with zero errors but did not visually proof every page.
+\end{enumerate}
+
+\section*{Summary table}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.13\textwidth}p{0.36\textwidth}p{0.17\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Issue & What we did & Status & Still open \\
+\midrule
+1. Reproducibility & Single script, explicit seed, full package & Fixed & --- \\
+2. Memory / population / algorithms & Resource use and iteration rules stated once & Fixed & --- \\
+3. Budget / penalty / toolchain & One budget, one penalty stated & Fixed & --- \\
+4. Data consistency & $\chi^2$=47.20, F=14.75, seven Nemenyi pairs & Fixed & --- \\
+5. Feasibility & Rule defined once; strict vs tolerance; E5 caveat & Fixed (reporting) & Penalty vs constraint; E5 validation \\
+6. Statistics & Correct $\chi^2$, F, p; consistent Nemenyi list & Fixed & Tolerance-aware effect sizes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{What we ask the reviewer to check.} (i) that the seven Nemenyi pairs in the main text, S9.4, and the figure caption agree; (ii) that $\chi^2=47.20$ and $F=14.75$ reproduce from \texttt{data/raw\_results.pkl} with \texttt{code/analysis.py}; and (iii) that the package contents listed in Issue 1 are complete. We would be glad to add the clipping control or a constrained-ranking run if the reviewer considers either necessary for acceptance.
+
+\end{document}
