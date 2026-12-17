@@ -2,10 +2,10 @@
 
 Code, data and documents for:
 
-**Beyond the Universal Optimizer: Search Mechanism, Not League, Predicts
-Performance in Electronic Design Automation Benchmarks**
+**Beyond the Universal Optimizer: In This Testbed, Search Mechanism Matters
+More Than League Label in Electronic Design Automation Benchmarks**
 
-Hossein Moodi, Seyed Mohammad Razavi, Alireza Hadavandi
+Hossein Moodi, Seyed Mohammad Razavi, Esmaeil Hadavandi
 
 Paper: *Scientific Reports* **16**, 35014 (2026).
 DOI: https://doi.org/10.1038/s41598-026-74031-3
