@@ -2,8 +2,8 @@
 
 Code, data and documents for:
 
-**Beyond the Universal Optimizer: Does the Search Mechanism Matter More
-Than the League Label in Electronic Design Automation Benchmarks?**
+**Beyond the Universal Optimizer: Benchmarking Thirteen Metaheuristics on
+Closed-Form Analog and Mixed-Signal Design Problems**
 
 Hossein Moodi, Seyyed Mohammad Razavi, Esmaeil Hadavandi
 
