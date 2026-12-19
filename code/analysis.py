@@ -221,14 +221,14 @@ with open(os.path.join(OUT, "tables_auc.tex"), "w") as fh:
     fh.write("\\bottomrule\n\\end{tabular}\n")
 
 with open(os.path.join(OUT, "tables_league.tex"), "w") as fh:
-    fh.write("\\begin{tabular}{lccccc}\n\\toprule\n\\textbf{League} & $E_1$ & $E_2$ & $E_3$ & $E_4$ & $E_5$\\\\\n\\midrule\n")
+    fh.write("\\small\\setlength{\\tabcolsep}{3pt}\n\\begin{tabular}{@{}lccccc@{}}\n\\toprule\n\\textbf{League} & $E_1$ & $E_2$ & $E_3$ & $E_4$ & $E_5$\\\\\n\\midrule\n")
     for lg in ["Metaphor-based", "Math-based", "Classic"]:
         cells = []
         for p in PID:
             ms = [np.median(BEST[(p, n)]) for n in NAMES if LEAGUE[n] == lg]
             cells.append(fmt(float(np.median(ms))))
         fh.write(f"{lg} (median of medians) & " + " & ".join(cells) + "\\\\\n")
-    fh.write("\\midrule\n\\textbf{Best league (by median of per-algorithm medians)}\\newline by problem & ")
+    fh.write("\\midrule\n\\textbf{Best league} & ")
     cells = []
     for p in PID:
         vals = {lg: float(np.median([np.median(BEST[(p, n)]) for n in NAMES if LEAGUE[n] == lg]))
@@ -315,7 +315,7 @@ with open(os.path.join(OUT, "tables_a12.tex"), "w", encoding="utf-8") as fh:
     for p in PID:
         fh.write("\\begin{table}[H]\n\\centering\n")
         fh.write("\\caption{\\textbf{Supplementary Table " + TABNO[p] + ":} Vargha--Delaney $A_{12}$ effect-size matrix for " + p + ". Entry $(X,Y)$ is $A_{12}(X,Y)=P(X\\text{ beats }Y)$ on the 30 final fitness values (lower fitness wins). Effect-size thresholds (S7 legend): large $>0.71$, medium $>0.64$, small $>0.56$.}\n")
-        fh.write("\\label{tab:" + TABNO[p] + "_a12_" + p + "}\n\\small\n")
+        fh.write("\\label{tab:" + TABNO[p] + "_a12_" + p + "}\n\\small\\setlength{\\tabcolsep}{2.5pt}\n")
         fh.write("\\begin{tabular}{l" + "c" * k + "}\n\\toprule\n & " + " & ".join(esc(n) for n in NAMES) + "\\\\\n\\midrule\n")
         for i, n1 in enumerate(NAMES):
             cells = []
@@ -334,7 +334,7 @@ with open(os.path.join(OUT, "tables_holm.tex"), "w", encoding="utf-8") as fh:
     for p in PID:
         fh.write("\\begin{table}[H]\n\\centering\n")
         fh.write("\\caption{\\textbf{Supplementary Table " + TABNO[p] + "b:} Holm-adjusted Wilcoxon rank-sum $p$-values for " + p + " (78 pairs per problem; bold $p<0.05$).}\n")
-        fh.write("\\label{tab:" + TABNO[p] + "b_holm_" + p + "}\n\\small\n")
+        fh.write("\\label{tab:" + TABNO[p] + "b_holm_" + p + "}\n\\footnotesize\\setlength{\\tabcolsep}{2pt}\n")
         fh.write("\\begin{tabular}{l" + "c" * k + "}\n\\toprule\n & " + " & ".join(esc(n) for n in NAMES) + "\\\\\n\\midrule\n")
         for i, n1 in enumerate(NAMES):
             cells = []
