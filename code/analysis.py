@@ -393,15 +393,16 @@ for lg in ["Metaphor-based", "Math-based", "Classic"]:
 labels = ["Accuracy\n(mean-rank based)", "Reliability\n(success rate)", "Stability\n(1/(1+CV))",
           "Conv. speed\n(1-AUCn)", "Overall\n(mean-rank based)"]
 ang = np.linspace(0, 2 * np.pi, 5, endpoint=False)
-fig, ax = plt.subplots(figsize=(7, 7), subplot_kw=dict(polar=True))
+fig, ax = plt.subplots(figsize=(6.2, 6.2), subplot_kw=dict(polar=True))
 for lg, vals in crit.items():
     v = vals + vals[:1]
     ax.plot(np.append(ang, ang[0]), v, label=lg, color=LEAGUE_COLOR[lg])
     ax.fill(np.append(ang, ang[0]), v, alpha=0.15, color=LEAGUE_COLOR[lg])
-ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=10)
-ax.set_title("League profiles across five criteria")
-ax.legend(loc="upper right", bbox_to_anchor=(1.25, 1.1)); ax.set_ylim(0, 1.02)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "Radar_Chart.png"), dpi=200); plt.close(fig)
+ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=11)
+ax.tick_params(axis="y", labelsize=8)
+ax.set_title("League profiles across five criteria", fontsize=12, pad=16)
+ax.legend(loc="upper right", bbox_to_anchor=(1.30, 1.12), fontsize=9); ax.set_ylim(0, 1.02)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "Radar_Chart.png"), dpi=220); plt.close(fig)
 
 # convergence + boxplot per problem (combined panels)
 for idx, p in enumerate(PID, 1):
